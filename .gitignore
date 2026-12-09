@@ -53,3 +53,8 @@ scripts/reset-*.js
 
 # topic-video review artifacts (scripts/fetch-topic-videos.mjs)
 /data/videos/review.html
+
+# Local agent/tool files (not shared)
+.codex/
+AGENTS.md
+supabase/.branches/
