@@ -4,7 +4,7 @@ import nextTypescript from "eslint-config-next/typescript";
 
 export default defineConfig([
   {
-    ignores: ["gpt-handoff/**", ".codex/**", "scripts/**"],
+    ignores: ["gpt-handoff/**", ".codex/**", "scripts/**", ".claude/**"],
   },
   ...coreWebVitals,
   ...nextTypescript,

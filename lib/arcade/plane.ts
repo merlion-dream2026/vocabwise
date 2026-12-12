@@ -8,9 +8,10 @@ import { shuffle, distractors, heartScorePct, type ArcadeWord } from './shared'
 export const PLANE_QUESTIONS = 10
 export const PLANE_HEARTS = 3
 export const PLANE_LANES = 3
-/** Seconds for the clouds to fly from the right edge to the plane. */
+/** Seconds for the clouds to cross the whole screen (they reach the plane at ~70% of it). Long at
+ *  the first levels: 6–7-year-olds must read 3 words and steer before the clouds arrive. */
 export const PLANE_FLY_SECONDS: Record<string, number> = {
-  seeker: 8, starter: 7.5, ranger: 7, explorer: 6.5, scholar: 6, master: 5.5,
+  seeker: 12, starter: 11, ranger: 9, explorer: 6.5, scholar: 6, master: 5.5,
 }
 export const planeFlySeconds = (level: string) => PLANE_FLY_SECONDS[level] ?? 7
 
