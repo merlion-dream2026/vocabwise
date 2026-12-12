@@ -2,7 +2,7 @@ import { shuffle, distractors, heartScorePct, type ArcadeWord } from './shared'
 
 // ─── 🔨 Whack-a-mole ───────────────────────────────────────────────────────────────────────────
 // 8 questions: a Vietnamese meaning on the sign board, critters pop out of 6 holes holding English
-// words — 4 words per question (the answer + 3 decoys), up to 4 critters out at once — whack the right
+// words — 4 words per question (the answer + 3 decoys), 3–4 critters out at once (by level) — whack the right
 // one. 3 hearts for the whole game: a wrong whack or a question's 15s running out costs one. A
 // timed-out question goes to the back of the queue — 8 right answers clear it.
 
@@ -12,15 +12,17 @@ export const WHACK_HEARTS = 3
 export const WHACK_SECONDS = 15
 export const WHACK_HOLES = 6
 
-/** How long a critter stays up, the pause between pops, and how many can be up at once. */
+/** How long a critter stays up, the pause between pops, and how many can be up at once.
+ *  Kids must READ the word before whacking, and seeker/starter players can be 6–7: the first levels
+ *  get long, calm pops (≈4s readable, 3 critters max); speed only builds up from explorer on. */
 export type WhackPace = { upMs: number; gapMs: number; maxUp: number }
 export const WHACK_PACE: Record<string, WhackPace> = {
-  seeker:   { upMs: 2800, gapMs: 650, maxUp: 4 },
-  starter:  { upMs: 2600, gapMs: 600, maxUp: 4 },
-  ranger:   { upMs: 2400, gapMs: 550, maxUp: 4 },
-  explorer: { upMs: 2200, gapMs: 500, maxUp: 4 },
-  scholar:  { upMs: 2000, gapMs: 450, maxUp: 4 },
-  master:   { upMs: 1800, gapMs: 400, maxUp: 4 },
+  seeker:   { upMs: 4500, gapMs: 1000, maxUp: 3 },
+  starter:  { upMs: 4000, gapMs: 900,  maxUp: 3 },
+  ranger:   { upMs: 3500, gapMs: 800,  maxUp: 3 },
+  explorer: { upMs: 3000, gapMs: 700,  maxUp: 3 },
+  scholar:  { upMs: 2600, gapMs: 550,  maxUp: 4 },
+  master:   { upMs: 2300, gapMs: 450,  maxUp: 4 },
 }
 export const whackPace = (level: string) => WHACK_PACE[level] ?? WHACK_PACE.starter
 
