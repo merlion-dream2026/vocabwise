@@ -46,7 +46,7 @@ export const MODULE_CARDS: ModuleCard[] = [
     features: [
       { icon: '🌱', text: '6 cấp độ CEFR: Pre-A1 → C1-C2 (Seeker → Master)' },
       { icon: '📖', text: '2.400 từ · 30 chủ đề mỗi cấp độ' },
-      { icon: '🎮', text: 'Flashcard + 19–20 trò chơi mỗi chủ đề, có Phát âm cùng AI' },
+      { icon: '🎮', text: 'Flashcard + 21–22 trò chơi mỗi chủ đề, có Phát âm cùng AI' },
       { icon: '✍️', text: 'Đặt câu cùng AI cho cấp độ B1 trở lên' },
       { icon: '🎵', text: 'Mini story theo chủ đề · Video học thêm chọn lọc' },
     ],
@@ -118,7 +118,7 @@ const [p1, p3, p6] = PAID_PLANS
 export const FAQ_ITEMS = [
   {
     q: 'VocabWise có những gì?',
-    a: 'VocabWise là app học tiếng Anh song ngữ Việt–Anh với 3 phần học:\n\n📚 Daily: 2.400 từ, 6 cấp độ CEFR (Pre-A1 đến C1-C2), Flashcard và 19–20 trò chơi mỗi chủ đề, dành cho bé 5–15 tuổi.\n\n🔤 Phonics IPA: 9 cấp độ, 58 bài phát âm, AI chấm điểm, phù hợp mọi lứa tuổi.\n\n🎓 Academic: từ vựng học thuật IELTS/SAT, 3 books · 180 chủ đề · bài đọc, glossary và 13 dạng bài tập (A1–C2).\n\nBa mẹ có dashboard riêng để theo dõi và nhắc con học.',
+    a: 'VocabWise là app học tiếng Anh song ngữ Việt–Anh với 3 phần học:\n\n📚 Daily: 2.400 từ, 6 cấp độ CEFR (Pre-A1 đến C1-C2), Flashcard và 21–22 trò chơi mỗi chủ đề, dành cho bé 5–15 tuổi.\n\n🔤 Phonics IPA: 9 cấp độ, 58 bài phát âm, AI chấm điểm, phù hợp mọi lứa tuổi.\n\n🎓 Academic: từ vựng học thuật IELTS/SAT, 3 books · 180 chủ đề · bài đọc, glossary và 13 dạng bài tập (A1–C2).\n\nBa mẹ có dashboard riêng để theo dõi và nhắc con học.',
   },
   {
     q: 'Bé học một chủ đề như thế nào?',
