@@ -7,7 +7,7 @@ import { starsFor } from '@/lib/topicMastery'
 import { HubStyles } from '@/components/TopicHub'
 import { PrimaryButton } from '@/components/ChunkyUI'
 import Mascot from '@/components/Mascot'
-import { playSfx } from '@/lib/gameSound'
+import { playSfx, type Sfx } from '@/lib/gameSound'
 
 export type ResultBreakdownRow = { icon: string; label: string; score: number; max: number }
 
@@ -28,6 +28,8 @@ type Props = {
   scoreLine?: string
   /** Extra content under the score line (e.g. flips / time). */
   extra?: ReactNode
+  /** Sound for a decent result (default: 'complete'). */
+  cheer?: Sfx
   onRestart: () => void
   onExit: () => void
 }
@@ -38,13 +40,13 @@ type Props = {
  * The caller keeps its own colored header + gradient background wrapper around this.
  */
 export default function GameResultScreen({
-  score, total, xpEarned, wrongWords, breakdown, stars: starsProp, scoreLine, extra, onRestart, onExit,
+  score, total, xpEarned, wrongWords, breakdown, stars: starsProp, scoreLine, extra, cheer = 'complete', onRestart, onExit,
 }: Props) {
   const pct = total > 0 ? Math.round((score / total) * 100) : 0
   const stars = starsProp ?? starsFor(pct)
   const grade = gradeForStars(stars)
   // Cheer only a decent result — a low score stays silent rather than playing a "you lost" sting.
-  useEffect(() => { if (pct >= 60) playSfx('complete') }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (pct >= 60) playSfx(cheer) }, []) // eslint-disable-line react-hooks/exhaustive-deps
   // The line and pose follow the stars shown (3★ starts above 80%), so a 3★ result is never told to aim for 3★.
   const owl = stars >= 3 ? 'Quá đỉnh! Mình tự hào về bạn lắm!' : stars === 2 ? 'Khá lắm! Thêm một lần nữa là lên 3 sao!' : 'Không sao, luyện thêm một chút là giỏi ngay!'
 

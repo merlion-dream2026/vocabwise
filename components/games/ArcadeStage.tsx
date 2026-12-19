@@ -10,7 +10,7 @@ import { isGameSoundEnabled, setGameSoundEnabled, onGameSoundToggle } from '@/li
 // and start / result panels open as modals over the scene. The game page hides its global
 // GameSoundToggle for these games — the HUD carries its own.
 
-export type StageTone = 'wood' | 'space' | 'sea' | 'sky' | 'pond'
+export type StageTone = 'wood' | 'space' | 'sea' | 'sky' | 'pond' | 'violet'
 
 const CARD: Record<StageTone, string> = {
   wood:  'border-[#5B3A1E] bg-[#FFF8E7] text-[#4A2C14]',
@@ -18,6 +18,7 @@ const CARD: Record<StageTone, string> = {
   sea:   'border-[#0369A1] bg-[#F0F9FF] text-[#0C4A6E]',
   sky:   'border-[#1D4ED8] bg-[#EFF6FF] text-[#1E3A8A]',
   pond:  'border-[#15803D] bg-[#F0FDF4] text-[#14532D]',
+  violet: 'border-[#4C1D95] bg-[#F5F3FF] text-[#2E1A5E]',
 }
 const MODAL: Record<StageTone, string> = {
   wood:  'border-amber-300 bg-[#FFF8E7] text-[#4A2C14]',
@@ -25,8 +26,9 @@ const MODAL: Record<StageTone, string> = {
   sea:   'border-sky-300 bg-[#F0F9FF] text-[#0C4A6E]',
   sky:   'border-blue-300 bg-[#EFF6FF] text-[#1E3A8A]',
   pond:  'border-green-300 bg-[#F0FDF4] text-[#14532D]',
+  violet: 'border-violet-300 bg-[#F5F3FF] text-[#2E1A5E]',
 }
-const DIAL: Record<StageTone, string> = { wood: '#65A30D', space: '#6366F1', sea: '#0284C7', sky: '#2563EB', pond: '#16A34A' }
+const DIAL: Record<StageTone, string> = { wood: '#65A30D', space: '#6366F1', sea: '#0284C7', sky: '#2563EB', pond: '#16A34A', violet: '#7C3AED' }
 
 // ── Fullscreen (Android / desktop / iPad; iPhone Safari has no element fullscreen → button hidden) ──
 type FsDoc = Document & { webkitFullscreenElement?: Element; webkitExitFullscreen?: () => Promise<void> }
@@ -179,10 +181,12 @@ export function StageModal({ children, tone, dim = true }: { children: ReactNode
   )
 }
 
-/** Big chunky call-to-action used inside the modals. */
-export function StageButton({ children, onClick, tone }: { children: ReactNode; onClick: () => void; tone: 'wood' | 'gold' }) {
+const focusQuietly = (el: HTMLButtonElement | null) => el?.focus({ preventScroll: true })
+
+/** Big chunky call-to-action used inside the modals. `focus`: takes the focus when it appears, so Enter presses it. */
+export function StageButton({ children, onClick, tone, focus = false }: { children: ReactNode; onClick: () => void; tone: 'wood' | 'gold'; focus?: boolean }) {
   return (
-    <button type="button" onClick={() => { buzz(); onClick() }}
+    <button type="button" ref={focus ? focusQuietly : undefined} onClick={() => { buzz(); onClick() }}
       className={`mx-auto mt-5 flex min-w-[200px] items-center justify-center gap-2 rounded-2xl border-b-[6px] px-8 py-3.5 text-2xl font-black [@media(max-height:500px)]:mt-3 [@media(max-height:500px)]:py-2 shadow-lg transition-transform active:translate-y-1 active:border-b-2 ${
         tone === 'wood' ? 'border-[#3A2410] bg-[#6B4423] text-[#FFF8E7]' : 'border-[#C28A12] bg-[#FACC48] text-[#1E1B4B]'}`}>
       {children}

@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import {
   distractors, buildRocketQuestions, rocketScorePct, buildWhackQuestions, nextWhackWord, whackScorePct,
-  buildFishQuestions, fishScorePct, buildPlaneQuestions, planeScorePct, heartScorePct, buildFrogQuestions, retryFrogQuestion, frogSeconds, FROG_SECONDS, questionCount, frogScorePct, buildRaceQuestions, raceScorePct, RACE_QUESTIONS, buildTrainQuestions, trainLetters, trainScorePct, TRAIN_QUESTIONS, buildTreasureQuestions, treasureGap, TREASURE_QUESTIONS, basketScorePct, freeLane, speechMatches, editDistance, jumpScorePct, buildJumpQuestions, JUMP_QUESTIONS,
+  buildFishQuestions, fishScorePct, buildPlaneQuestions, planeScorePct, heartScorePct, buildFrogQuestions, retryFrogQuestion, frogSeconds, FROG_SECONDS, questionCount, frogScorePct, buildRaceQuestions, raceScorePct, RACE_QUESTIONS, buildTrainQuestions, trainLetters, trainScorePct, TRAIN_QUESTIONS, buildTreasureQuestions, treasureGap, TREASURE_QUESTIONS, basketScorePct, freeLane, speechMatches, editDistance, jumpScorePct, buildJumpQuestions, JUMP_QUESTIONS, buildClawQuestions, clawScorePct, clawSpeed, clawLayout, clampClaw, plushUnder, plushFont, overBasket, slideStep, CLAW_QUESTIONS,
   ROCKET_PARTS, WHACK_QUESTIONS, FISH_QUESTIONS, PLANE_QUESTIONS, PLANE_LANES, FROG_QUESTIONS, FROG_PADS, type ArcadeWord,
 } from '@/lib/arcadeGames'
 import { starsFor } from '@/lib/topicMastery'
@@ -278,5 +278,62 @@ describe('penalty', () => {
     const { keeperDive } = await import('@/lib/arcadeGames')
     expect(keeperDive('tl', true)).toBe('tl')
     for (let i = 0; i < 20; i++) expect(keeperDive('br', false)).not.toBe('br')
+  })
+})
+
+describe('claw', () => {
+  const landscape = clawLayout(1200, 400, false)
+  const portrait = clawLayout(349, 345, true)
+
+  it('asks 10 words, 4 animals each with exactly one right one, alternating vi / listen', () => {
+    const qs = buildClawQuestions(words(12))
+    expect(qs).toHaveLength(CLAW_QUESTIONS)
+    expect(new Set(qs.map((q) => q.target.word)).size).toBe(CLAW_QUESTIONS)
+    for (const q of qs) {
+      expect(q.choices).toHaveLength(4)
+      expect(q.choices.filter((c) => c.word === q.target.word)).toHaveLength(1)
+    }
+    expect(qs.map((q) => q.kind).slice(0, 4)).toEqual(['vi', 'listen', 'vi', 'listen'])
+    expect(buildClawQuestions(words(6))).toHaveLength(6)
+  })
+  it('score = right / total; 9 of 10 is 3★, 8 of 10 is not', () => {
+    expect(clawScorePct(10, 10)).toBe(100)
+    expect(starsFor(clawScorePct(9, 10))).toBe(3)
+    expect(starsFor(clawScorePct(8, 10))).toBe(2)
+    expect(clawScorePct(0, 0)).toBe(0)
+  })
+  it('slides faster as the level goes up', () => {
+    const speeds = ['seeker', 'starter', 'ranger', 'explorer', 'scholar', 'master'].map(clawSpeed)
+    expect(speeds).toEqual([...new Set(speeds)].sort((a, b) => a - b))
+    expect(clawSpeed('unknown')).toBeGreaterThan(0)
+  })
+  it.each([['landscape', landscape], ['portrait', portrait]])('%s: every animal can be reached, the basket is clear of them', (_n, g) => {
+    g.homes.forEach((h, i) => {
+      expect(clampClaw(g, h.x)).toBe(h.x)
+      expect(plushUnder(g, h.x)).toBe(i)
+      expect(overBasket(g, h.x)).toBe(false)
+    })
+    expect(overBasket(g, g.basketX)).toBe(true)
+    expect(clampClaw(g, -50)).toBe(g.basketX)
+    expect(plushUnder(g, g.basketX)).toBeNull()
+  })
+  it('portrait puts neighbours on two levels', () => {
+    expect(portrait.homes[0].y).toBeLessThan(portrait.homes[1].y)
+    expect(landscape.homes[0].y).toBe(landscape.homes[1].y)
+  })
+  it('shrinks long words to fit, sizing by the longest part of a phrase', () => {
+    expect(plushFont(portrait, 'cat')).toBeGreaterThan(plushFont(portrait, 'interdisciplinary'))
+    expect(plushFont(portrait, 'living room')).toBe(plushFont(portrait, 'living'))
+  })
+  it('a tap glides to the spot and stops; a held arrow stops at the wall; letting go coasts to rest', () => {
+    let s = { x: 600, vel: 0, target: 900 as number | null }
+    for (let i = 0; i < 240; i++) s = slideStep(landscape, s, 0, 1.275, 1 / 60)
+    expect(s).toEqual({ x: 900, vel: 0, target: null })
+    for (let i = 0; i < 240; i++) s = slideStep(landscape, s, -1, 1.275, 1 / 60)
+    expect(s.x).toBe(landscape.basketX)
+    s = slideStep(landscape, { x: 600, vel: 1000, target: null }, 0, 1.275, 1 / 60)
+    expect(s.vel).toBeLessThan(1000)
+    for (let i = 0; i < 60; i++) s = slideStep(landscape, s, 0, 1.275, 1 / 60)
+    expect(s.vel).toBe(0)
   })
 })
